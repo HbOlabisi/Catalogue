@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SOTM Publications – Digital Product Catalogue 2025</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;0,900;1,400&family=Lato:wght@300;400;700;900&display=swap');
+
+:root {
+  --purple:      #4a1259;
+  --purple-mid:  #6d1f8a;
+  --purple-light:#9c4dbe;
+  --gold:        #c9972c;
+  --gold-light:  #e8c46a;
+  --cream:       #fdf8f0;
+  --pale-gold:   #f5e6c8;
+  --dark:        #1a0a22;
+  --text:        #2d2d2d;
+  --text-light:  #666;
+  --border:      #e8dff0;
+  --white:       #ffffff;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Lato',sans-serif;
+  background:var(--cream);
+  color:var(--text);
+  font-size:14px;
+  line-height:1.6;
+}
+
+/* ═══════════════ PRINT / PDF STYLES ═══════════════ */
+@media print{
+  body{background:#fff;font-size:11px;}
+  .cover{page-break-after:always;min-height:100vh;}
+  .section{page-break-before:always;}
+  .book-card{page-break-inside:avoid;}
+  .bundle-card{page-break-inside:avoid;}
+  .pkg-card{page-break-inside:avoid;}
+  .no-print{display:none!important;}
+  @page{size:A4;margin:0;}
+}
+
+/* ═══════════════ PRINT BUTTON ═══════════════ */
+.print-btn{
+  position:fixed;bottom:32px;right:32px;z-index:999;
+  background:var(--gold);color:#fff;
+  border:none;border-radius:50px;
+  padding:14px 28px;font-size:14px;font-weight:700;
+  font-family:'Lato',sans-serif;letter-spacing:1px;
+  cursor:pointer;box-shadow:0 6px 24px rgba(201,151,44,.5);
+  display:flex;align-items:center;gap:8px;
+  transition:all .25s;
+}
+.print-btn:hover{background:var(--purple);transform:translateY(-2px);}
+
+/* ═══════════════ COVER ═══════════════ */
+.cover{
+  width:100%;min-height:100vh;
+  background:linear-gradient(150deg,#1a0a22 0%,#4a1259 50%,#7b1fa2 100%);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:60px 40px;text-align:center;
+}
+.cover-circles span{
+  position:absolute;border-radius:50%;border:1px solid rgba(201,151,44,.12);
+}
+.cover-circles span:nth-child(1){width:700px;height:700px;top:-200px;right:-200px;}
+.cover-circles span:nth-child(2){width:400px;height:400px;bottom:-100px;left:-100px;}
+.cover-circles span:nth-child(3){width:200px;height:200px;top:40%;left:5%;}
+
+.cover-logo{width:120px;margin-bottom:32px;filter:drop-shadow(0 4px 20px rgba(0,0,0,.5));position:relative;}
+.cover-eyebrow{background:var(--gold);color:#fff;font-size:11px;letter-spacing:3px;text-transform:uppercase;padding:6px 22px;border-radius:20px;margin-bottom:24px;position:relative;display:inline-block;}
+.cover h1{font-family:'Playfair Display',serif;font-size:clamp(38px,6vw,68px);color:#fff;line-height:1.1;position:relative;max-width:800px;}
+.cover h1 em{color:var(--gold);font-style:normal;}
+.cover-sub{font-size:15px;color:rgba(255,255,255,.6);margin-top:16px;position:relative;letter-spacing:.5px;}
+.cover-year{
+  margin-top:48px;position:relative;
+  display:flex;gap:32px;flex-wrap:wrap;justify-content:center;
+}
+.cover-stat{
+  background:rgba(255,255,255,.07);border:1px solid rgba(201,151,44,.3);
+  border-radius:12px;padding:18px 28px;
+}
+.cover-stat strong{display:block;font-family:'Playfair Display',serif;font-size:26px;color:var(--gold);}
+.cover-stat span{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.5);}
+.cover-footer-text{
+  position:absolute;bottom:28px;left:0;right:0;text-align:center;
+  font-size:11px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.3);
+}
+
+/* ═══════════════ SECTION WRAPPER ═══════════════ */
+.section{max-width:1100px;margin:0 auto;padding:72px 32px;}
+
+.section-label{font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);font-weight:700;margin-bottom:10px;}
+.section-title{font-family:'Playfair Display',serif;font-size:clamp(26px,4vw,40px);color:var(--purple);line-height:1.2;}
+.section-intro{color:var(--text-light);max-width:650px;margin-top:12px;font-size:15px;line-height:1.7;}
+.divider{width:56px;height:3px;background:linear-gradient(90deg,var(--purple),var(--gold));border-radius:2px;margin:16px 0 40px;}
+
+/* ═══════════════ ABOUT SECTION ═══════════════ */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start;}
+.about-text p{color:var(--text-light);line-height:1.8;margin-bottom:14px;font-size:15px;}
+.about-text p strong{color:var(--purple);}
+.about-values{display:flex;flex-direction:column;gap:14px;}
+.value-item{display:flex;gap:14px;align-items:flex-start;padding:16px;background:#fff;border-radius:10px;border-left:3px solid var(--gold);}
+.value-icon{font-size:22px;flex-shrink:0;}
+.value-item h4{color:var(--purple);font-size:14px;margin-bottom:4px;}
+.value-item p{font-size:13px;color:var(--text-light);line-height:1.5;}
+
+/* ═══════════════ FULL-WIDTH DIVIDER BAND ═══════════════ */
+.band{
+  background:linear-gradient(135deg,var(--purple) 0%,var(--purple-mid) 100%);
+  padding:48px 32px;text-align:center;
+}
+.band h2{font-family:'Playfair Display',serif;font-size:32px;color:#fff;}
+.band p{color:rgba(255,255,255,.7);margin-top:8px;font-size:15px;}
+
+/* ═══════════════ BOOK CARDS ═══════════════ */
+.books-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:28px;}
+
+.book-card{
+  background:#fff;border-radius:14px;overflow:hidden;
+  box-shadow:0 3px 20px rgba(74,18,89,.08);
+  display:flex;flex-direction:column;
+  border:1px solid var(--border);
+  transition:transform .2s,box-shadow .2s;
+}
+.book-card:hover{transform:translateY(-3px);box-shadow:0 10px 32px rgba(74,18,89,.14);}
+
+.book-spine{height:7px;background:linear-gradient(90deg,var(--purple),var(--gold));}
+.book-spine.teal{background:linear-gradient(90deg,#006064,#00897b);}
+.book-spine.amber{background:linear-gradient(90deg,#b45309,#d97706);}
+.book-spine.crimson{background:linear-gradient(90deg,#7f1d1d,#b91c1c);}
+.book-spine.indigo{background:linear-gradient(90deg,#1e3a5f,#2563eb);}
+.book-spine.forest{background:linear-gradient(90deg,#14532d,#16a34a);}
+.book-spine.rose{background:linear-gradient(90deg,#831843,#db2777);}
+.book-spine.sky{background:linear-gradient(90deg,#0c4a6e,#0284c7);}
+.book-spine.slate{background:linear-gradient(90deg,#1e293b,#475569);}
+.book-spine.earth{background:linear-gradient(90deg,#78350f,#b45309);}
+
+.book-body{padding:22px 20px;flex:1;display:flex;flex-direction:column;}
+.book-icon{font-size:28px;margin-bottom:12px;}
+.book-title{font-family:'Playfair Display',serif;font-size:17px;color:var(--purple);line-height:1.3;margin-bottom:6px;}
+.book-edition{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:var(--gold);margin-bottom:10px;}
+.book-desc{font-size:13px;color:var(--text-light);line-height:1.65;flex:1;}
+.book-tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:6px;}
+.book-tag{background:var(--pale-gold);color:var(--purple);font-size:10px;letter-spacing:.5px;padding:3px 10px;border-radius:20px;font-weight:700;}
+
+/* ═══════════════ BUNDLE CARDS ═══════════════ */
+.bundle-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:28px;}
+
+.bundle-card{
+  border-radius:14px;overflow:hidden;box-shadow:0 3px 20px rgba(74,18,89,.1);
+  background:#fff;display:flex;flex-direction:column;
+  border:1px solid var(--border);
+}
+.bundle-head{padding:24px 22px 18px;}
+.bundle-head.v{background:linear-gradient(135deg,#4a1259,#7b1fa2);}
+.bundle-head.tl{background:linear-gradient(135deg,#006064,#00897b);}
+.bundle-head.am{background:linear-gradient(135deg,#b45309,#d97706);}
+.bundle-head.cr{background:linear-gradient(135deg,#7f1d1d,#b91c1c);}
+.bundle-head.in{background:linear-gradient(135deg,#1e3a5f,#2563eb);}
+.bundle-head.fo{background:linear-gradient(135deg,#14532d,#16a34a);}
+.bundle-head.ro{background:linear-gradient(135deg,#831843,#db2777);}
+.bundle-head.sk{background:linear-gradient(135deg,#0c4a6e,#0284c7);}
+.bundle-head.sl{background:linear-gradient(135deg,#1e293b,#475569);}
+.bundle-head.ea{background:linear-gradient(135deg,#78350f,#b45309);}
+.bundle-head.ol{background:linear-gradient(135deg,#365314,#65a30d);}
+
+.bundle-icon-lg{font-size:30px;margin-bottom:10px;display:block;}
+.bundle-title{font-family:'Playfair Display',serif;font-size:18px;color:#fff;line-height:1.25;margin-bottom:6px;}
+.bundle-for-label{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:rgba(255,255,255,.45);margin-bottom:3px;}
+.bundle-for{font-size:12px;color:rgba(255,255,255,.8);line-height:1.5;}
+
+.bundle-body{padding:18px 22px 20px;flex:1;display:flex;flex-direction:column;}
+.books-label-sm{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:#aaa;margin-bottom:10px;}
+.blist{list-style:none;flex:1;}
+.blist li{display:flex;align-items:flex-start;gap:8px;font-size:12.5px;color:#444;padding:4px 0;border-bottom:1px dashed #f0eaf7;line-height:1.4;}
+.blist li:last-child{border-bottom:none;}
+.bnum{min-width:19px;height:19px;border-radius:50%;background:var(--purple);color:#fff;font-size:9px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:2px;}
+.bundle-footer{margin-top:16px;background:var(--pale-gold);border-radius:10px;padding:12px 14px;display:flex;justify-content:space-between;align-items:center;}
+.bundle-footer .dbadge{background:var(--gold);color:#fff;font-size:10px;font-weight:700;padding:4px 10px;border-radius:20px;}
+.price-lbl{font-size:10px;color:#999;text-transform:uppercase;letter-spacing:.5px;}
+.price-val{font-family:'Playfair Display',serif;font-size:15px;color:var(--purple);font-weight:700;}
+
+/* ═══════════════ PACKAGE CARDS ═══════════════ */
+.pkg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;}
+
+.pkg-card{
+  border-radius:14px;overflow:hidden;
+  box-shadow:0 3px 20px rgba(74,18,89,.1);background:#fff;
+  border:1px solid var(--border);display:flex;flex-direction:column;
+}
+.pkg-head{padding:22px 20px 16px;color:#fff;}
+.pkg-head.starter{background:linear-gradient(135deg,#1e3a5f,#2563eb);}
+.pkg-head.growth{background:linear-gradient(135deg,#14532d,#16a34a);}
+.pkg-head.institution{background:linear-gradient(135deg,#4a1259,#7b1fa2);}
+.pkg-head.ministry{background:linear-gradient(135deg,#7f1d1d,#b91c1c);}
+
+.pkg-badge{display:inline-block;background:rgba(255,255,255,.2);font-size:9px;letter-spacing:2px;text-transform:uppercase;padding:3px 10px;border-radius:20px;margin-bottom:10px;}
+.pkg-name{font-family:'Playfair Display',serif;font-size:20px;line-height:1.2;margin-bottom:4px;}
+.pkg-target{font-size:11px;color:rgba(255,255,255,.75);}
+.pkg-meta{display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;}
+.pkg-chip{background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.25);border-radius:6px;padding:4px 10px;font-size:11px;font-weight:700;}
+
+.pkg-body{padding:18px 20px 20px;flex:1;}
+.pkg-section-title{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);margin-bottom:8px;font-weight:700;}
+.pkg-list{list-style:none;margin-bottom:14px;}
+.pkg-list li{font-size:12.5px;color:#444;padding:4px 0;border-bottom:1px dashed #f0eaf7;display:flex;gap:8px;align-items:flex-start;line-height:1.4;}
+.pkg-list li:last-child{border-bottom:none;}
+.pkg-list li::before{content:"✓";color:var(--gold);font-weight:700;flex-shrink:0;margin-top:1px;}
+.pkg-bestsellers{background:var(--pale-gold);border-radius:8px;padding:12px 14px;}
+.pkg-bestsellers li{color:var(--purple);font-size:12px;}
+.pkg-bestsellers li::before{color:var(--purple);}
+
+/* ═══════════════ QUICK REF TABLE ═══════════════ */
+.ref-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;}
+.ref-card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:22px 20px;box-shadow:0 2px 12px rgba(74,18,89,.06);}
+.ref-card h4{font-family:'Playfair Display',serif;font-size:16px;color:var(--purple);margin-bottom:14px;padding-bottom:10px;border-bottom:2px solid var(--gold);}
+.ref-table{width:100%;border-collapse:collapse;}
+.ref-table td{padding:7px 4px;font-size:12.5px;border-bottom:1px solid #f5f0fa;vertical-align:top;}
+.ref-table td:first-child{color:var(--text-light);}
+.ref-table td:last-child{color:var(--purple);font-weight:700;text-align:right;}
+.ref-table tr:last-child td{border-bottom:none;}
+
+/* ═══════════════ INCENTIVES ═══════════════ */
+.incentive-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.incentive-card{background:#fff;border-radius:12px;border:1px solid var(--border);padding:24px;box-shadow:0 2px 12px rgba(74,18,89,.06);}
+.incentive-card h3{font-family:'Playfair Display',serif;font-size:18px;color:var(--purple);margin-bottom:6px;}
+.incentive-card .badge-period{display:inline-block;background:var(--pale-gold);color:var(--gold);font-size:10px;letter-spacing:1px;padding:2px 10px;border-radius:20px;font-weight:700;margin-bottom:14px;}
+.incentive-list{list-style:none;}
+.incentive-list li{display:flex;gap:10px;align-items:flex-start;font-size:13px;color:var(--text-light);padding:6px 0;border-bottom:1px dashed #f0eaf7;line-height:1.5;}
+.incentive-list li:last-child{border-bottom:none;}
+.i-num{min-width:22px;height:22px;border-radius:50%;background:var(--gold);color:#fff;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0;}
+
+/* ═══════════════ CHANNEL PROFILES ═══════════════ */
+.channel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px;}
+.channel-card{background:#fff;border-radius:12px;border:1px solid var(--border);overflow:hidden;box-shadow:0 2px 12px rgba(74,18,89,.06);}
+.channel-head{padding:18px 18px 14px;color:#fff;}
+.ch-church{background:linear-gradient(135deg,#4a1259,#7b1fa2);}
+.ch-book{background:linear-gradient(135deg,#006064,#00897b);}
+.ch-college{background:linear-gradient(135deg,#b45309,#d97706);}
+.ch-ministry{background:linear-gradient(135deg,#1e3a5f,#2563eb);}
+.channel-icon{font-size:26px;margin-bottom:8px;display:block;}
+.channel-name{font-family:'Playfair Display',serif;font-size:17px;}
+.channel-body{padding:16px 18px;}
+.req-title{font-size:9px;text-transform:uppercase;letter-spacing:2px;color:var(--gold);font-weight:700;margin-bottom:8px;}
+.req-list{list-style:none;margin-bottom:12px;}
+.req-list li{font-size:12px;color:#444;padding:3px 0;display:flex;gap:7px;align-items:flex-start;}
+.req-list li::before{content:"●";color:var(--purple);font-size:8px;flex-shrink:0;margin-top:4px;}
+.target-list{background:var(--pale-gold);border-radius:8px;padding:10px 12px;}
+.target-list li{color:var(--purple);font-size:12px;}
+.target-list li::before{color:var(--gold);}
+
+/* ═══════════════ CTA / FOOTER ═══════════════ */
+.cta-section{
+  background:linear-gradient(150deg,#1a0a22 0%,#4a1259 60%,#7b1fa2 100%);
+  padding:72px 32px;text-align:center;position:relative;overflow:hidden;
+}
+.cta-section::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 70% 50%,rgba(201,151,44,.15) 0%,transparent 60%);
+}
+.cta-section h2{font-family:'Playfair Display',serif;font-size:36px;color:#fff;position:relative;}
+.cta-section p{color:rgba(255,255,255,.65);max-width:540px;margin:14px auto 32px;font-size:15px;position:relative;}
+.cta-contacts{display:flex;gap:24px;justify-content:center;flex-wrap:wrap;position:relative;}
+.cta-contact{background:rgba(255,255,255,.08);border:1px solid rgba(201,151,44,.3);border-radius:12px;padding:18px 28px;min-width:200px;}
+.cta-contact span{display:block;font-size:10px;letter-spacing:2px;text-transform:uppercase;color:rgba(255,255,255,.45);margin-bottom:5px;}
+.cta-contact strong{color:var(--gold);font-size:15px;}
+
+.catalogue-footer{background:var(--dark);color:rgba(255,255,255,.35);text-align:center;padding:28px;font-size:11px;letter-spacing:1px;}
+.catalogue-footer strong{color:var(--gold);display:block;font-family:'Playfair Display',serif;font-size:16px;margin-bottom:4px;}
+
+/* Responsive */
+@media(max-width:700px){
+  .about-grid,.incentive-grid{grid-template-columns:1fr;}
+  .cover h1{font-size:32px;}
+  .section{padding:48px 20px;}
+}
+</style>
+</head>
+<body>
+
+<!-- DOWNLOAD BUTTON -->
+<button class="print-btn no-print" id="dlBtn" onclick="downloadPDF()">
+  ⬇ Download PDF
+</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+<script>
+function downloadPDF() {
+  const btn = document.getElementById('dlBtn');
+  btn.textContent = '⏳ Generating PDF…';
+  btn.disabled = true;
+
+  const opt = {
+    margin:       0,
+    filename:     'SOTM_Product_Catalogue_2025.pdf',
+    image:        { type: 'jpeg', quality: 0.98 },
+    html2canvas:  { scale: 2, useCORS: true, logging: false },
+    jsPDF:        { unit: 'mm', format: 'a4', orientation: 'portrait' },
+    pagebreak:    { mode: ['avoid-all', 'css', 'legacy'] }
+  };
+
+  html2pdf()
+    .set(opt)
+    .from(document.body)
+    .save()
+    .then(() => {
+      btn.textContent = '✓ Downloaded!';
+      setTimeout(() => {
+        btn.textContent = '⬇ Download PDF';
+        btn.disabled = false;
+      }, 3000);
+    })
+    .catch(() => {
+      btn.textContent = '⬇ Download PDF';
+      btn.disabled = false;
+    });
+}
+</script>
+
+<!-- ═══════════ COVER ═══════════ -->
+<div class="cover">
+  <div class="cover-circles"><span></span><span></span><span></span></div>
+  <img class="cover-logo" src="data:image/jpeg;base64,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" alt="SOTM Logo">
+  <div class="cover-eyebrow">SOTM Publications</div>
+  <h1>Digital <em>Product Catalogue</em><br>2025 Edition</h1>
+  <p class="cover-sub">Apostle Segun Obadje · Teaching Ministries · Complete Library & Trade Reference</p>
+  <div class="cover-year">
+    <div class="cover-stat"><strong>20+</strong><span>Titles Available</span></div>
+    <div class="cover-stat"><strong>11</strong><span>Bundle Packages</span></div>
+    <div class="cover-stat"><strong>10%</strong><span>Bundle Savings</span></div>
+    <div class="cover-stat"><strong>4</strong><span>Trade Packages</span></div>
+  </div>
+  <p class="cover-footer-text">Segun Obadje Teaching Ministries · sotmpublications.org</p>
+</div>
+
+<!-- ═══════════ TABLE OF CONTENTS ═══════════ -->
+<div style="background:#fff;border-bottom:1px solid var(--border);">
+  <div style="max-width:1100px;margin:0 auto;padding:36px 32px;">
+    <p class="section-label">Contents</p>
+    <h2 class="section-title" style="margin-bottom:24px;">What's Inside</h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px;">
+      <div style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text-light);">
+        <span style="color:var(--gold);font-weight:700;font-size:18px;">01</span> About SOTM Publications
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text-light);">
+        <span style="color:var(--gold);font-weight:700;font-size:18px;">02</span> Complete Book Catalogue
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text-light);">
+        <span style="color:var(--gold);font-weight:700;font-size:18px;">03</span> All-Year Bundle Packages
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text-light);">
+        <span style="color:var(--gold);font-weight:700;font-size:18px;">04</span> Trade Partnership Packages
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text-light);">
+        <span style="color:var(--gold);font-weight:700;font-size:18px;">05</span> Pricing Quick Reference
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text-light);">
+        <span style="color:var(--gold);font-weight:700;font-size:18px;">06</span> Introductory Incentives
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text-light);">
+        <span style="color:var(--gold);font-weight:700;font-size:18px;">07</span> Ideal Channel Profiles
+      </div>
+      <div style="display:flex;gap:10px;align-items:center;font-size:14px;color:var(--text-light);">
+        <span style="color:var(--gold);font-weight:700;font-size:18px;">08</span> How to Order
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 01 ABOUT ═══════════ -->
+<div class="section">
+  <p class="section-label">Section 01</p>
+  <h2 class="section-title">About SOTM Publications</h2>
+  <div class="divider"></div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p><strong>Segun Obadje Teaching Ministries (SOTM)</strong> is a global teaching ministry founded by Apostle Segun Obadje, dedicated to equipping believers with the uncompromised Word of God. SOTM Publications is the literary arm of the ministry, producing transformative books that cut across theology, faith, Christian living, leadership, and spiritual warfare.</p>
+      <p>With over two decades of teaching ministry, Apostle Segun Obadje's writings have impacted churches, Bible schools, marketplace leaders, and individuals across Africa, Europe, the Americas, and beyond. Each title is carefully written to bridge doctrinal depth with practical, everyday application.</p>
+      <p>SOTM Publications partners with churches, Christian bookstores, educational institutions, and ministry organisations to ensure that the Word reaches every stratum of society. All titles are available for bulk purchase through our structured trade partnership programme.</p>
+    </div>
+    <div class="about-values">
+      <div class="value-item">
+        <div class="value-icon">📖</div>
+        <div><h4>Word-Centred</h4><p>Every title is rooted in Scripture, ensuring doctrinal integrity and practical relevance for believers across all cultures.</p></div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🌍</div>
+        <div><h4>Globally Relevant</h4><p>Written to transcend geography, our books address universal Christian experiences: faith, identity, leadership, and transformation.</p></div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">🤝</div>
+        <div><h4>Partnership-Focused</h4><p>We build long-term relationships with distributors, churches, and schools to maximise the reach of kingdom literature.</p></div>
+      </div>
+      <div class="value-item">
+        <div class="value-icon">✨</div>
+        <div><h4>Excellence in Publishing</h4><p>From editorial rigour to cover design, SOTM Publications maintains the highest publishing standards befitting the message within.</p></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ BAND ═══════════ -->
+<div class="band">
+  <h2>Section 02 · Complete Book Catalogue</h2>
+  <p>Individual title profiles — all available for single purchase, bulk order, or bundle</p>
+</div>
+
+<!-- ═══════════ 02 BOOKS ═══════════ -->
+<div class="section">
+  <p class="section-label">Full Library</p>
+  <h2 class="section-title">All Titles by Apostle Segun Obadje</h2>
+  <div class="divider"></div>
+  <div class="books-grid">
+
+    <div class="book-card">
+      <div class="book-spine"></div>
+      <div class="book-body">
+        <div class="book-icon">🌟</div>
+        <div class="book-title">The Power of The Blessing</div>
+        <div class="book-edition">Latest Release</div>
+        <div class="book-desc">An in-depth exploration of the biblical covenant of blessing — what it is, how it operates, and how believers can position themselves to walk in its fullness. This book dismantles misconceptions about blessing and replaces them with scriptural clarity, showing that blessing is not merely material but covers every dimension of life.</div>
+        <div class="book-tags"><span class="book-tag">Faith</span><span class="book-tag">Covenant</span><span class="book-tag">New Release</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine teal"></div>
+      <div class="book-body">
+        <div class="book-icon">🛡️</div>
+        <div class="book-title">Biblical Keys to Protection</div>
+        <div class="book-edition">Latest Release</div>
+        <div class="book-desc">Drawing from both Old and New Testament principles, this book unlocks the divine framework for protection available to every believer. Readers will discover how to activate spiritual, physical, and relational protection through faith, prayer, and obedience to God's Word — practical tools for an increasingly complex world.</div>
+        <div class="book-tags"><span class="book-tag">Protection</span><span class="book-tag">Prayer</span><span class="book-tag">New Release</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine amber"></div>
+      <div class="book-body">
+        <div class="book-icon">⚡</div>
+        <div class="book-title">Biblical Laws of Productivity</div>
+        <div class="book-edition">Latest Release</div>
+        <div class="book-desc">A powerful synthesis of kingdom principles and practical wisdom that shows believers how to maximise their God-given potential. This book bridges the spiritual and the practical, revealing that fruitfulness is both a divine mandate and an achievable reality for anyone willing to apply these biblical laws in every area of life.</div>
+        <div class="book-tags"><span class="book-tag">Productivity</span><span class="book-tag">Purpose</span><span class="book-tag">New Release</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine crimson"></div>
+      <div class="book-body">
+        <div class="book-icon">⚔️</div>
+        <div class="book-title">Dominion over the Spirit of Jezebel</div>
+        <div class="book-edition">Latest Release · Spiritual Warfare</div>
+        <div class="book-desc">A theologically grounded and spiritually urgent exposé of one of the most pervasive spiritual influences in the Church today. Apostle Obadje identifies the hallmarks of the Jezebel spirit, its operations in individuals and institutions, and equips believers and leaders with authoritative, grace-empowered strategies for lasting victory.</div>
+        <div class="book-tags"><span class="book-tag">Spiritual Warfare</span><span class="book-tag">Leadership</span><span class="book-tag">New Release</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine indigo"></div>
+      <div class="book-body">
+        <div class="book-icon">🚀</div>
+        <div class="book-title">Faith for the Next Level</div>
+        <div class="book-edition">Revised Edition</div>
+        <div class="book-desc">An energising call to upgrade your faith beyond comfort zones and into the realms God has already prepared. This revised edition includes updated insights on how faith functions at progressive levels of spiritual maturity, addressing the challenges believers face when God calls them higher than their current experience.</div>
+        <div class="book-tags"><span class="book-tag">Faith</span><span class="book-tag">Growth</span><span class="book-tag">Revised Edition</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine forest"></div>
+      <div class="book-body">
+        <div class="book-icon">🔄</div>
+        <div class="book-title">360 Degrees</div>
+        <div class="book-edition">Revised Edition · Foundational</div>
+        <div class="book-desc">A comprehensive look at whole-life transformation in Christ — addressing the spiritual, mental, relational, and vocational dimensions of the believer's journey. The 360-degree framework shows how the Gospel reshapes every area of life, offering a complete worldview rooted in biblical truth and lived experience.</div>
+        <div class="book-tags"><span class="book-tag">Transformation</span><span class="book-tag">Holistic</span><span class="book-tag">Revised Edition</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine rose"></div>
+      <div class="book-body">
+        <div class="book-icon">🏛️</div>
+        <div class="book-title">5Ms of Ministry</div>
+        <div class="book-edition">Ministry Leadership · Classic</div>
+        <div class="book-desc">An essential handbook for anyone called to ministry, outlining five foundational pillars that define effective, sustainable, and God-honouring ministry. From mandate to method, this book gives pastors, church planters, and ministry workers a clear framework for building ministry that bears lasting fruit across generations.</div>
+        <div class="book-tags"><span class="book-tag">Ministry</span><span class="book-tag">Leadership</span><span class="book-tag">Classic</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine sky"></div>
+      <div class="book-body">
+        <div class="book-icon">👑</div>
+        <div class="book-title">Your Authority in Christ</div>
+        <div class="book-edition">Available in Hardback & Softback</div>
+        <div class="book-desc">A definitive study on the delegated authority every believer has been given in Christ Jesus. This foundational text explores the legal, spiritual, and practical dimensions of kingdom authority — how it was obtained through the cross, how it is exercised through faith and the Word, and how it transforms everyday life.</div>
+        <div class="book-tags"><span class="book-tag">Authority</span><span class="book-tag">Identity</span><span class="book-tag">HB & SB</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine slate"></div>
+      <div class="book-body">
+        <div class="book-icon">🙏</div>
+        <div class="book-title">The Miracle Prayer</div>
+        <div class="book-edition">Prayer · Evangelism</div>
+        <div class="book-desc">A practical, faith-building guide to the kind of prayer that changes circumstances and produces supernatural results. Apostle Obadje demystifies miracle-working prayer, showing that it is not confined to the extraordinary few but available to every believer who learns to pray with scriptural precision, faith, and persistent expectation.</div>
+        <div class="book-tags"><span class="book-tag">Prayer</span><span class="book-tag">Miracles</span><span class="book-tag">Evangelism</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine earth"></div>
+      <div class="book-body">
+        <div class="book-icon">☀️</div>
+        <div class="book-title">Walking in the Light of Life</div>
+        <div class="book-edition">Christian Living · Classic</div>
+        <div class="book-desc">A devotional-theological exploration of what it means to live as a child of light in a world of spiritual darkness. This book takes the reader on a journey from understanding their new nature in Christ to consistently walking in the life and light that is the believer's inheritance, offering rich scriptural meditations for daily application.</div>
+        <div class="book-tags"><span class="book-tag">Christian Living</span><span class="book-tag">Identity</span><span class="book-tag">Devotional</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine"></div>
+      <div class="book-body">
+        <div class="book-icon">💡</div>
+        <div class="book-title">25 Life-Transforming Instructions</div>
+        <div class="book-edition">Wisdom · Discipleship</div>
+        <div class="book-desc">Twenty-five concise, powerful principles distilled from decades of ministry, Scripture, and lived experience. Each instruction is a jewel of wisdom that, when applied, produces measurable transformation in the reader's character, relationships, and spiritual walk. A gift-worthy volume for new and mature believers alike.</div>
+        <div class="book-tags"><span class="book-tag">Wisdom</span><span class="book-tag">Discipleship</span><span class="book-tag">Gift Book</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine teal"></div>
+      <div class="book-body">
+        <div class="book-icon">🌱</div>
+        <div class="book-title">ABC of Faith</div>
+        <div class="book-edition">Foundational · New Believers</div>
+        <div class="book-desc">The ultimate beginner's guide to faith — its definition, its foundation, its function, and its fruit. Written with clarity and warmth, this book makes the doctrine of faith accessible to anyone just starting their journey with God, while offering enough depth to refresh and challenge seasoned believers on what they thought they already knew.</div>
+        <div class="book-tags"><span class="book-tag">Faith</span><span class="book-tag">Foundational</span><span class="book-tag">New Believers</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine amber"></div>
+      <div class="book-body">
+        <div class="book-icon">📖</div>
+        <div class="book-title">Living by the Word</div>
+        <div class="book-edition">Available in Hardback & Softback</div>
+        <div class="book-desc">A compelling manifesto for a Word-centred life — what it looks like, what it costs, and what it produces. This book challenges believers to move beyond casual acquaintance with Scripture into deep, transformative engagement with God's living Word, showing how a life built entirely on the Bible produces extraordinary outcomes in ordinary circumstances.</div>
+        <div class="book-tags"><span class="book-tag">The Word</span><span class="book-tag">Discipleship</span><span class="book-tag">HB & SB</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine indigo"></div>
+      <div class="book-body">
+        <div class="book-icon">🌏</div>
+        <div class="book-title">The Business of Soul Winning</div>
+        <div class="book-edition">Evangelism · Mission</div>
+        <div class="book-desc">An impassioned and practical guide to effective evangelism in the 21st century. Apostle Obadje restores the Great Commission to its rightful place at the centre of every believer's calling, while offering concrete, culturally aware strategies for winning souls in homes, workplaces, communities, and across national borders.</div>
+        <div class="book-tags"><span class="book-tag">Evangelism</span><span class="book-tag">Mission</span><span class="book-tag">Church Growth</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine crimson"></div>
+      <div class="book-body">
+        <div class="book-icon">✝️</div>
+        <div class="book-title">The Covenant Power of the Blood of Jesus</div>
+        <div class="book-edition">Theology · Spiritual Warfare</div>
+        <div class="book-desc">A rich theological and practical study of the blood of Jesus — its redemptive, cleansing, and protective power. This book anchors the reader in the covenant realities secured by the sacrifice of Christ, and teaches how to practically apply and plead the blood in prayer, warfare, healing, and daily confession of faith.</div>
+        <div class="book-tags"><span class="book-tag">Blood of Jesus</span><span class="book-tag">Covenant</span><span class="book-tag">Warfare</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine forest"></div>
+      <div class="book-body">
+        <div class="book-icon">🦋</div>
+        <div class="book-title">The Realities of the New Man in Christ</div>
+        <div class="book-edition">Identity · Theology</div>
+        <div class="book-desc">A thorough unpacking of the new creation reality that every born-again believer steps into at salvation. Grounded in Pauline theology, this book reveals what it truly means to be a new man — the rights, responsibilities, and radical transformation that come with this new identity — empowering believers to live from who they are, not for who they want to be.</div>
+        <div class="book-tags"><span class="book-tag">Identity</span><span class="book-tag">New Creation</span><span class="book-tag">Theology</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine rose"></div>
+      <div class="book-body">
+        <div class="book-icon">❤️</div>
+        <div class="book-title">The Hidden Man of the Heart</div>
+        <div class="book-edition">Inner Life · Discipleship</div>
+        <div class="book-desc">A penetrating look at the inner spiritual man — the part of us that is renewed by the Holy Spirit and shaped by the Word of God. This book explores the battleground of the heart: how it is formed, how it can be corrupted, and how it can be restored and strengthened to produce a life of lasting fruitfulness and spiritual power.</div>
+        <div class="book-tags"><span class="book-tag">Inner Life</span><span class="book-tag">Heart</span><span class="book-tag">Character</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine sky"></div>
+      <div class="book-body">
+        <div class="book-icon">⚡</div>
+        <div class="book-title">Zoe, Realities of the Divine Life</div>
+        <div class="book-edition">Theology · Christian Living</div>
+        <div class="book-desc">A revelatory study of Zoe — the Greek word for the eternal, divine life of God — and what it means that this very life now resides in every believer. Apostle Obadje takes readers on a scriptural journey into the implications of carrying God's own life, showing how Zoe changes the believer's expectations, prayers, confession, and entire outlook on existence.</div>
+        <div class="book-tags"><span class="book-tag">Divine Life</span><span class="book-tag">Theology</span><span class="book-tag">Zoe</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine earth"></div>
+      <div class="book-body">
+        <div class="book-icon">🍼</div>
+        <div class="book-title">Pure Milk</div>
+        <div class="book-edition">New Believers · Foundational</div>
+        <div class="book-desc">Designed as the very first book for new Christians, Pure Milk provides clean, nourishing foundational doctrine for those who have just begun their walk with God. Written in accessible language, it covers salvation, prayer, the Bible, the Holy Spirit, and the local church — everything a new believer needs to grow strong from the very start.</div>
+        <div class="book-tags"><span class="book-tag">New Believers</span><span class="book-tag">Foundational</span><span class="book-tag">Discipleship</span></div>
+      </div>
+    </div>
+
+    <div class="book-card">
+      <div class="book-spine teal"></div>
+      <div class="book-body">
+        <div class="book-icon">🤰</div>
+        <div class="book-title">Pregnancy Companion</div>
+        <div class="book-edition">Family · Faith</div>
+        <div class="book-desc">A faith-filled companion for expectant mothers and their families, weaving together practical guidance with powerful scriptural declarations over pregnancy, childbirth, and new life. This unique volume encourages parents to cover the entire journey of pregnancy in prayer, faith, and the covenant promises of God, making it a treasured gift for any expecting family.</div>
+        <div class="book-tags"><span class="book-tag">Family</span><span class="book-tag">Pregnancy</span><span class="book-tag">Faith Confessions</span></div>
+      </div>
+    </div>
+
+  </div><!-- /books-grid -->
+</div>
+
+<!-- ═══════════ BAND 2 ═══════════ -->
+<div class="band">
+  <h2>Section 03 · All-Year Bundle Packages</h2>
+  <p>Curated bundles — every bundle carries a 10% discount off combined individual prices</p>
+</div>
+
+<!-- ═══════════ 03 BUNDLES ═══════════ -->
+<div class="section">
+  <p class="section-label">Section 03</p>
+  <h2 class="section-title">All-Year Book Bundles</h2>
+  <p class="section-intro">All bundles are available year-round and carry a <strong>10% discount</strong> off the combined actual price of individual titles. Ideal for personal gifting, church resource corners, or bulk ministry use.</p>
+  <div class="divider"></div>
+
+  <div class="bundle-grid">
+
+    <!-- 1 -->
+    <div class="bundle-card">
+      <div class="bundle-head v">
+        <span class="bundle-icon-lg">✨</span>
+        <div class="bundle-title">All New Books Bundle</div>
+        <div class="bundle-for-label">Ideal For</div>
+        <div class="bundle-for">Conference attendees, first-time buyers, and anyone starting their journey with Apostle Obadje's latest releases</div>
+      </div>
+      <div class="bundle-body">
+        <div class="books-label-sm">Included Books (4 Titles)</div>
+        <ul class="blist">
+          <li><span class="bnum">1</span>The Power of The Blessing</li>
+          <li><span class="bnum">2</span>Biblical Keys to Protection</li>
+          <li><span class="bnum">3</span>Biblical Laws of Productivity</li>
+          <li><span class="bnum">4</span>Dominion over the Spirit of Jezebel</li>
+        </ul>
+        <div class="bundle-footer"><span class="dbadge">10% OFF</span><div><div class="price-lbl">Actual Price</div><div class="price-val">___________</div><div class="price-lbl" style="margin-top:4px">Bundle Price</div><div class="price-val">___________</div></div></div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="bundle-card">
+      <div class="bundle-head tl">
+        <span class="bundle-icon-lg">📚</span>
+        <div class="bundle-title">New Books Bundle + Revised Editions</div>
+        <div class="bundle-for-label">Ideal For</div>
+        <div class="bundle-for">Returning readers and ministry partners wanting the newest titles plus updated foundational works</div>
+      </div>
+      <div class="bundle-body">
+        <div class="books-label-sm">Included Books (6 Titles)</div>
+        <ul class="blist">
+          <li><span class="bnum">1</span>The Power of The Blessing</li>
+          <li><span class="bnum">2</span>Biblical Keys to Protection</li>
+          <li><span class="bnum">3</span>Biblical Laws of Productivity</li>
+          <li><span class="bnum">4</span>Dominion over the Spirit of Jezebel</li>
+          <li><span class="bnum">5</span>Faith for the Next Level</li>
+          <li><span class="bnum">6</span>360 Degrees</li>
+        </ul>
+        <div class="bundle-footer"><span class="dbadge">10% OFF</span><div><div class="price-lbl">Actual Price</div><div class="price-val">___________</div><div class="price-lbl" style="margin-top:4px">Bundle Price</div><div class="price-val">___________</div></div></div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="bundle-card">
+      <div class="bundle-head am">
+        <span class="bundle-icon-lg">👑</span>
+        <div class="bundle-title">The Apostolic Legacy Bundle</div>
+        <div class="bundle-for-label">Ideal For</div>
+        <div class="bundle-for">Serious Word students, Bible school students, ministry leaders, and collectors who want the complete works</div>
+      </div>
+      <div class="bundle-body">
+        <div class="books-label-sm">Complete Library (18 Titles)</div>
+        <ul class="blist">
+          <li><span class="bnum">1</span>5Ms of Ministry</li><li><span class="bnum">2</span>Your Authority in Christ</li>
+          <li><span class="bnum">3</span>The Miracle Prayer</li><li><span class="bnum">4</span>Faith for the Next Level</li>
+          <li><span class="bnum">5</span>Walking in the Light of Life</li><li><span class="bnum">6</span>25 Life-Transforming Instructions</li>
+          <li><span class="bnum">7</span>ABC of Faith</li><li><span class="bnum">8</span>Living by the Word</li>
+          <li><span class="bnum">9</span>The Business of Soul Winning</li><li><span class="bnum">10</span>The Covenant Power of the Blood of Jesus</li>
+          <li><span class="bnum">11</span>The Realities of the New Man in Christ</li><li><span class="bnum">12</span>The Hidden Man of the Heart</li>
+          <li><span class="bnum">13</span>Zoe, Realities of the Divine Life</li><li><span class="bnum">14</span>The Power of The Blessing</li>
+          <li><span class="bnum">15</span>Biblical Keys to Protection</li><li><span class="bnum">16</span>Biblical Laws of Productivity</li>
+          <li><span class="bnum">17</span>Dominion over the Spirit of Jezebel</li><li><span class="bnum">18</span>360 Degrees</li>
+        </ul>
+        <div class="bundle-footer"><span class="dbadge">10% OFF</span><div><div class="price-lbl">Actual Price</div><div class="price-val">___________</div><div class="price-lbl" style="margin-top:4px">Bundle Price</div><div class="price-val">___________</div></div></div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="bundle-card">
+      <div class="bundle-head in">
+        <span class="bundle-icon-lg">💼</span>
+        <div class="bundle-title">The Marketplace Executive Bundle</div>
+        <div class="bundle-for-label">Ideal For</div>
+        <div class="bundle-for">Christian professionals, entrepreneurs, business owners and executives integrating biblical principles at work</div>
+      </div>
+      <div class="bundle-body">
+        <div class="books-label-sm">Included Books (8 Titles)</div>
+        <ul class="blist">
+          <li><span class="bnum">1</span>The Power of The Blessing</li>
+          <li><span class="bnum">2</span>Biblical Keys to Protection</li>
+          <li><span class="bnum">3</span>Biblical Laws of Productivity</li>
+          <li><span class="bnum">4</span>25 Life-Transforming Instructions</li>
+          <li><span class="bnum">5</span>The Realities of the New Man in Christ</li>
+          <li><span class="bnum">6</span>Living by the Word (HB)</li>
+          <li><span class="bnum">7</span>Faith for the Next Level</li>
+          <li><span class="bnum">8</span>360 Degrees</li>
+        </ul>
+        <div class="bundle-footer"><span class="dbadge">10% OFF</span><div><div class="price-lbl">Actual Price</div><div class="price-val">___________</div><div class="price-lbl" style="margin-top:4px">Bundle Price</div><div class="price-val">___________</div></div></div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="bundle-card">
+      <div class="bundle-head fo">
+        <span class="bundle-icon-lg">⛪</span>
+        <div class="bundle-title">Ministry Leadership Bundle</div>
+        <div class="bundle-for-label">Ideal For</div>
+        <div class="bundle-for">Pastors, church leaders, ministry workers and those training for full-time ministry leadership</div>
+      </div>
+      <div class="bundle-body">
+        <div class="books-label-sm">Included Books (11 Titles)</div>
+        <ul class="blist">
+          <li><span class="bnum">1</span>5Ms of Ministry</li>
+          <li><span class="bnum">2</span>Dominion over the Spirit of Jezebel</li>
+          <li><span class="bnum">3</span>Your Authority in Christ (HB)</li>
+          <li><span class="bnum">4</span>The Miracle Prayer</li>
+          <li><span class="bnum">5</span>The Business of Soul Winning</li>
+          <li><span class="bnum">6</span>The Covenant Power of the Blood of Jesus</li>
+          <li><span class="bnum">7</span>The Realities of the New Man in Christ</li>
+          <li><span class="bnum">8</span>The Hidden Man of the Heart</li>
+          <li><span class="bnum">9</span>The Power of The Blessing</li>
+          <li><span class="bnum">10</span>Biblical Laws of Productivity</li>
+          <li><span class="bnum">11</span>360 Degrees</li>
+        </ul>
+        <div class="bundle-footer"><span class="dbadge">10% OFF</span><div><div class="price-lbl">Actual Price</div><div class="price-val">___________</div><div class="price-lbl" style="margin-top:4px">Bundle Price</div><div class="price-val">___________</div></div></div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="bundle-card">
+      <div class="bundle-head cr">
+        <span class="bundle-icon-lg">⚔️</span>
+        <div class="bundle-title">Dominion &amp; Authority Bundle</div>
+        <div class="bundle-for-label">Ideal For</div>
+        <div class="bundle-for">Believers seeking to walk in God-given authority, overcome spiritual opposition and live in consistent victory</div>
+      </div>
+      <div class="bundle-body">
+        <div class="books-label-sm">Included Books (12 Titles)</div>
+        <ul class="blist">
+          <li><span class="bnum">1</span>Your Authority in Christ (HB)</li>
+          <li><span class="bnum">2</span>The Miracle Prayer</li>
+          <li><span class="bnum">3</span>Faith for the Next Level</li>
+          <li><span class="bnum">4</span>25 Life-Transforming Instructions</li>
+          <li><span class="bnum">5</span>Living by the Word (SB)</li>
+          <li><span class="bnum">6</span>Zoe: Realities of The Divine Life</li>
+          <li><span class="bnum">7</span>The Covenant Power of the Blood of Jesus</li>
+          <li><span class="bnum">8</span>The Realities of the New Man in Christ</li>
+          <li><span class="bnum">9</span>The Power of The Blessing</li>
+          <li><span class="bnum">10</span>Biblical Laws of Productivity</li>
+          <li><span class="bnum">11</span>Dominion over the Spirit of Jezebel</li>
+          <li><span class="bnum">12</span>360 Degrees</li>
+        </ul>
+        <div class="bundle-footer"><span class="dbadge">10% OFF</span><div><div class="price-lbl">Actual Price</div><div class="price-val">___________</div><div class="price-lbl" style="margin-top:4px">Bundle Price</div><div class="price-val">___________</div></div></div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="bundle-card">
+      <div class="bundle-head ro">
+        <span class="bundle-icon-lg">🔥</span>
+        <div class="bundle-title">Revival Fire Bundle</div>
+        <div class="bundle-for-label">Ideal For</div>
+        <div class="bundle-for">Intercessors, prayer warriors, evangelists and believers with a burning passion for spiritual awakening</div>
+      </div>
+      <div class="bundle-body">
+        <div class="books-label-sm">Included Books (5 Titles)</div>
+        <ul class="blist">
+          <li><span class="bnum">1</span>Your Authority in Christ (HB)</li>
+          <li><span class="bnum">2</span>The Miracle Prayer</li>
+          <li><span class="bnum">3</span>The Covenant Power of the Blood of Jesus</li>
+          <li><span class="bnum">4</span>Biblical Keys to Protection</li>
+          <li><span class="bnum">5</span>Dominion over the Spirit of Jezebel</li>
+        </ul>
+        <div class="bundle-footer"><span class="dbadge">10% OFF</span><div><div class="price-lbl">Actual Price</div><div class="price-val">___________</div><div class="price-lbl" style="margin-top:4px">Bundle Price</div><div class="price-val">___________</div></div></div>
+      </div>
+    </div>
+
+    <!-- 8 -->
+    <div class="bundle-card">
+      <div class="bundle-head sk">
+        <span class="bundle-icon-lg">🏛️</span>
+        <div class="bundle-title">Faith Foundations Bundle</div>
+        <div class="bundle-for-label">Ideal For</div>
+        <div class="bundle-for">Growing Christians who want to strengthen, refresh or rebuild their biblical faith on solid ground</div>
+      </div>
+      <div class="bundle-body">
+        <div class="books-label-sm">Included Books (5 Titles)</div>
+        <ul class="blist">
+          <li><span class="bnum">1</span>ABC of Faith</li>
+          <li><span class="bnum">2</span>Living by the Word (SB)</li>
+          <li><span class="bnum">3</span>Zoe, Realities of the Divine Life</li>
+          <li><span class="bnum">4</span>Biblical Keys to Protection</li>
+          <li><span class="bnum">5</span>360 Degrees</li>
+        </ul>
+        <div class="bundle-footer"><span class="dbadge">10% OFF</span><div><div class="price-lbl">Actual Price</div><div class="price-val">___________</div><div class="price-lbl" style="margin-top:4px">Bundle Price</div><div class="price-val">___________</div></div></div>
+      </div>
+    </div>
+
+    <!-- 9 -->
+    <div class="bundle-card">
+      <div class="bundle-head ol">
+        <span class="bundle-icon-lg">🌱</span>
+        <div class="bundle-title">New Believers' Bundle</div>
+        <div class="bundle-for-label">Ideal For</div>
+        <div class="bundle-for">Newly born-again Christians and those who have recently recommitted their lives to Christ</div>
+      </div>
+      <div class="bundle-body">
+        <div class="books-label-sm">Included Books (9 Titles)</div>
+        <ul class="blist">
+          <li><span class="bnum">1</span>Pure Milk</li>
+          <li><span class="bnum">2</span>Your Authority in Christ (SB)</li>
+          <li><span class="bnum">3</span>The Miracle Prayer</li>
+          <li><span class="bnum">4</span>ABC of Faith</li>
+          <li><span class="bnum">5</span>Living by the Word (SB)</li>
+          <li><span class="bnum">6</span>The Hidden Man of the Heart</li>
+          <li><span class="bnum">7</span>Zoe, Realities of the Divine Life</li>
+          <li><span class="bnum">8</span>Biblical Keys to Protection</li>
+          <li><span class="bnum">9</span>360 Degrees</li>
+        </ul>
+        <div class="bundle-footer"><span class="dbadge">10% OFF</span><div><div class="price-lbl">Actual Price</div><div class="price-val">___________</div><div class="price-lbl" style="margin-top:4px">Bundle Price</div><div class="price-val">___________</div></div></div>
+      </div>
+    </div>
+
+    <!-- 10 -->
+    <div class="bundle-card">
+      <div class="bundle-head sl">
+        <span class="bundle-icon-lg">🎓</span>
+        <div class="bundle-title">Complete Discipleship Bundle</div>
+        <div class="bundle-for-label">Ideal For</div>
+        <div class="bundle-for">Discipleship programme participants, cell group leaders, and mentors committed to holistic spiritual growth</div>
+      </div>
+      <div class="bundle-body">
+        <div class="books-label-sm">Included Books (8 Titles)</div>
+        <ul class="blist">
+          <li><span class="bnum">1</span>Your Authority in Christ (SB)</li>
+          <li><span class="bnum">2</span>The Miracle Prayer</li>
+          <li><span class="bnum">3</span>25 Life-Transforming Instructions</li>
+          <li><span class="bnum">4</span>ABC of Faith</li>
+          <li><span class="bnum">5</span>Living by the Word (SB)</li>
+          <li><span class="bnum">6</span>The Realities of the New Man in Christ</li>
+          <li><span class="bnum">7</span>The Hidden Man of the Heart</li>
+          <li><span class="bnum">8</span>Zoe, Realities of the Divine Life</li>
+        </ul>
+        <div class="bundle-footer"><span class="dbadge">10% OFF</span><div><div class="price-lbl">Actual Price</div><div class="price-val">___________</div><div class="price-lbl" style="margin-top:4px">Bundle Price</div><div class="price-val">___________</div></div></div>
+      </div>
+    </div>
+
+    <!-- 11 -->
+    <div class="bundle-card">
+      <div class="bundle-head ea">
+        <span class="bundle-icon-lg">🏠</span>
+        <div class="bundle-title">Family Life Bundle</div>
+        <div class="bundle-for-label">Ideal For</div>
+        <div class="bundle-for">Married couples, expectant parents and families building a home rooted in the Word of God</div>
+      </div>
+      <div class="bundle-body">
+        <div class="books-label-sm">Included Books (4 Titles)</div>
+        <ul class="blist">
+          <li><span class="bnum">1</span>Pregnancy Companion</li>
+          <li><span class="bnum">2</span>The Power of The Blessing</li>
+          <li><span class="bnum">3</span>Biblical Keys to Protection</li>
+          <li><span class="bnum">4</span>360 Degrees</li>
+        </ul>
+        <div class="bundle-footer"><span class="dbadge">10% OFF</span><div><div class="price-lbl">Actual Price</div><div class="price-val">___________</div><div class="price-lbl" style="margin-top:4px">Bundle Price</div><div class="price-val">___________</div></div></div>
+      </div>
+    </div>
+
+  </div><!-- /bundle-grid -->
+</div>
+
+<!-- ═══════════ BAND 3 ═══════════ -->
+<div class="band">
+  <h2>Section 04 · Trade Partnership Packages</h2>
+  <p>Structured wholesale packages for churches, bookstores, institutions &amp; ministry organisations</p>
+</div>
+
+<!-- ═══════════ 04 PACKAGES ═══════════ -->
+<div class="section">
+  <p class="section-label">Section 04</p>
+  <h2 class="section-title">Partnership Packages</h2>
+  <p class="section-intro">SOTM Publications offers four structured trade packages designed to meet the needs of different distribution partners. Each package is built for maximum impact and cost-effectiveness.</p>
+  <div class="divider"></div>
+
+  <div class="pkg-grid">
+
+    <!-- Starter -->
+    <div class="pkg-card">
+      <div class="pkg-head starter">
+        <div class="pkg-badge">Entry Level</div>
+        <div class="pkg-name">Starter Package</div>
+        <div class="pkg-target">Churches &amp; Small Bookstores</div>
+        <div class="pkg-meta">
+          <div class="pkg-chip">Min. Order: ₦30,000</div>
+          <div class="pkg-chip">5% Discount</div>
+          <div class="pkg-chip">Net 30</div>
+        </div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-section-title">What's Included</div>
+        <ul class="pkg-list">
+          <li>15–20 books (mixed titles)</li>
+          <li>Free display stand</li>
+          <li>Marketing posters (5)</li>
+          <li>Payment terms: Net 30</li>
+        </ul>
+        <div class="pkg-section-title">Recommended Best Sellers</div>
+        <ul class="pkg-list pkg-bestsellers">
+          <li>Pure Milk — 3 copies</li>
+          <li>The Miracle Prayer — 5 copies</li>
+          <li>ABC of Faith — 5 copies</li>
+          <li>Your Authority in Christ — 3 copies</li>
+          <li>Faith for the Next Level — 3 copies</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Growth -->
+    <div class="pkg-card">
+      <div class="pkg-head growth">
+        <div class="pkg-badge">Most Popular</div>
+        <div class="pkg-name">Growth Package</div>
+        <div class="pkg-target">Medium Churches &amp; Bookstores</div>
+        <div class="pkg-meta">
+          <div class="pkg-chip">Min. Order: ₦75,000</div>
+          <div class="pkg-chip">10% Discount</div>
+          <div class="pkg-chip">Net 30</div>
+        </div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-section-title">What's Included</div>
+        <ul class="pkg-list">
+          <li>30–50 books (mixed titles)</li>
+          <li>Full marketing materials package</li>
+          <li>SOTM branded gift bags (10)</li>
+          <li>Payment terms: Net 30</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Institutional -->
+    <div class="pkg-card">
+      <div class="pkg-head institution">
+        <div class="pkg-badge">Academic Track</div>
+        <div class="pkg-name">Institutional Package</div>
+        <div class="pkg-target">Seminaries &amp; Bible Colleges</div>
+        <div class="pkg-meta">
+          <div class="pkg-chip">Min. Order: ₦100,000</div>
+          <div class="pkg-chip">10% Discount</div>
+          <div class="pkg-chip">Net 45</div>
+        </div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-section-title">What's Included</div>
+        <ul class="pkg-list">
+          <li>50–100 books (curriculum-focused)</li>
+          <li>Free delivery</li>
+          <li>Faculty review copies (5 books)</li>
+          <li>Customised order form for students</li>
+          <li>Payment terms: Net 45</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Ministry -->
+    <div class="pkg-card">
+      <div class="pkg-head ministry">
+        <div class="pkg-badge">Kingdom Impact</div>
+        <div class="pkg-name">Ministry Package</div>
+        <div class="pkg-target">NGOs, Missions, Prisons</div>
+        <div class="pkg-meta">
+          <div class="pkg-chip">Min. Order: ₦75,000</div>
+          <div class="pkg-chip">10% Discount</div>
+          <div class="pkg-chip">Net 45</div>
+        </div>
+      </div>
+      <div class="pkg-body">
+        <div class="pkg-section-title">What's Included</div>
+        <ul class="pkg-list">
+          <li>25–50 books (ministry-specific selection)</li>
+          <li>Free delivery</li>
+          <li>Ministry partnership certificate</li>
+          <li>Quarterly stock replenishment reminders</li>
+          <li>Payment terms: Net 45</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ 05 PRICING REF ═══════════ -->
+<div style="background:#fff;border-top:1px solid var(--border);border-bottom:1px solid var(--border);">
+  <div class="section">
+    <p class="section-label">Section 05</p>
+    <h2 class="section-title">Pricing Quick Reference</h2>
+    <p class="section-intro">Standard discount rates, payment terms, and minimum order thresholds for all distribution channels.</p>
+    <div class="divider"></div>
+    <div class="ref-grid">
+
+      <div class="ref-card">
+        <h4>Standard Discounts</h4>
+        <table class="ref-table">
+          <tr><td>Churches (200+ members)</td><td>10%</td></tr>
+          <tr><td>Christian Bookstores</td><td>10–12%</td></tr>
+          <tr><td>Bible Colleges / Seminaries</td><td>12%</td></tr>
+          <tr><td>Ministry Organisations</td><td>5–12%</td></tr>
+        </table>
+      </div>
+
+      <div class="ref-card">
+        <h4>Payment Terms</h4>
+        <table class="ref-table">
+          <tr><td>New accounts</td><td>Net 30</td></tr>
+          <tr><td>Established accounts (3+ orders)</td><td>Net 45</td></tr>
+          <tr><td>Orders over ₦200,000</td><td>Net 60*</td></tr>
+        </table>
+        <p style="font-size:11px;color:#aaa;margin-top:10px;">*Subject to approval</p>
+      </div>
+
+      <div class="ref-card">
+        <h4>Minimum Orders</h4>
+        <table class="ref-table">
+          <tr><td>Churches</td><td>₦30,000</td></tr>
+          <tr><td>Bookstores</td><td>₦50,000</td></tr>
+          <tr><td>Educational Institutions</td><td>₦100,000</td></tr>
+          <tr><td>Ministry Organisations</td><td>₦75,000</td></tr>
+        </table>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 06 INCENTIVES ═══════════ -->
+<div class="section">
+  <p class="section-label">Section 06</p>
+  <h2 class="section-title">Introductory Incentives</h2>
+  <p class="section-intro">Special bonuses available to new partners and a year-round referral programme for existing accounts.</p>
+  <div class="divider"></div>
+  <div class="incentive-grid">
+
+    <div class="incentive-card">
+      <h3>First-Time Partner Bonuses</h3>
+      <div class="badge-period">January – March Only</div>
+      <ul class="incentive-list">
+        <li><span class="i-num">1</span>Extra 5% discount on your first order, stacked on top of your standard rate</li>
+        <li><span class="i-num">2</span>Free delivery on all orders of ₦100,000 and above</li>
+        <li><span class="i-num">3</span>10 complimentary SOTM branded gift bags included</li>
+        <li><span class="i-num">4</span>Extended payment terms: Net 45 (instead of standard Net 30)</li>
+      </ul>
+    </div>
+
+    <div class="incentive-card">
+      <h3>Referral Programme</h3>
+      <div class="badge-period">Available All Year</div>
+      <ul class="incentive-list">
+        <li><span class="i-num">★</span>Existing partners who refer new accounts receive a <strong>₦5,000 credit</strong> per successful referral</li>
+        <li><span class="i-num">★</span>The referred new partner must place a qualifying order of <strong>₦50,000 minimum</strong></li>
+        <li><span class="i-num">★</span>Credit is automatically applied to the referring partner's <strong>next invoice</strong></li>
+        <li><span class="i-num">★</span>No cap on referrals — earn credits with every new account you bring on board</li>
+      </ul>
+    </div>
+
+  </div>
+</div>
+
+<!-- ═══════════ 07 CHANNELS ═══════════ -->
+<div style="background:#fff;border-top:1px solid var(--border);">
+  <div class="section">
+    <p class="section-label">Section 07</p>
+    <h2 class="section-title">Ideal Distribution Channel Profiles</h2>
+    <p class="section-intro">We are selective about our distribution partners to ensure that SOTM books reach readers in the right context. Below are the qualification criteria and best-fit targets for each channel type.</p>
+    <div class="divider"></div>
+
+    <div class="channel-grid">
+
+      <!-- Church -->
+      <div class="channel-card">
+        <div class="channel-head ch-church">
+          <span class="channel-icon">⛪</span>
+          <div class="channel-name">Churches</div>
+        </div>
+        <div class="channel-body">
+          <div class="req-title">Requirements</div>
+          <ul class="req-list">
+            <li>Membership: 200+ people</li>
+            <li>Existing bookstore or willingness to create a resource corner</li>
+            <li>Monthly budget: ₦50,000+ for books and resources</li>
+          </ul>
+          <div class="req-title">Best Targets</div>
+          <ul class="req-list target-list">
+            <li>Mega churches (2,000+ members)</li>
+            <li>Churches with active Bible schools</li>
+            <li>Churches with a strong teaching emphasis</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Bookstore -->
+      <div class="channel-card">
+        <div class="channel-head ch-book">
+          <span class="channel-icon">📚</span>
+          <div class="channel-name">Christian Bookstores</div>
+        </div>
+        <div class="channel-body">
+          <div class="req-title">Requirements</div>
+          <ul class="req-list">
+            <li>Physical location in a major city</li>
+            <li>Foot traffic: 50+ customers weekly</li>
+            <li>Existing Christian book inventory</li>
+          </ul>
+          <div class="req-title">Best Targets</div>
+          <ul class="req-list target-list">
+            <li>Airport bookstores</li>
+            <li>University campus bookstores</li>
+            <li>Campus fellowship libraries</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- College -->
+      <div class="channel-card">
+        <div class="channel-head ch-college">
+          <span class="channel-icon">🎓</span>
+          <div class="channel-name">Bible Colleges &amp; Seminaries</div>
+        </div>
+        <div class="channel-body">
+          <div class="req-title">Requirements</div>
+          <ul class="req-list">
+            <li>Accredited institution</li>
+            <li>Student population: 100+ students</li>
+            <li>Curriculum that includes recommended reading</li>
+          </ul>
+          <div class="req-title">Why Partner With Us</div>
+          <ul class="req-list target-list">
+            <li>Discounted faculty review copies</li>
+            <li>Customised student order forms</li>
+            <li>Curriculum-aligned title selection support</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Ministry -->
+      <div class="channel-card">
+        <div class="channel-head ch-ministry">
+          <span class="channel-icon">🌍</span>
+          <div class="channel-name">Ministry Organisations</div>
+        </div>
+        <div class="channel-body">
+          <div class="req-title">Requirements</div>
+          <ul class="req-list">
+            <li>Registered non-profit organisation</li>
+            <li>Active programmes: youth, missions, or education</li>
+            <li>Allocated budget for resource materials</li>
+          </ul>
+          <div class="req-title">Best Targets</div>
+          <ul class="req-list target-list">
+            <li>Youth ministries with 500+ members</li>
+            <li>Mission organisations with international reach</li>
+            <li>Prison ministries</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ 08 HOW TO ORDER ═══════════ -->
+<div class="section">
+  <p class="section-label">Section 08</p>
+  <h2 class="section-title">How to Order</h2>
+  <div class="divider"></div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:20px;">
+    <div style="background:#fff;border-radius:12px;border:1px solid var(--border);padding:24px;text-align:center;box-shadow:0 2px 12px rgba(74,18,89,.06);">
+      <div style="font-size:36px;margin-bottom:12px;">📋</div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--purple);margin-bottom:8px;">Step 1 · Select</div>
+      <div style="font-size:13px;color:var(--text-light);line-height:1.6;">Choose your preferred bundle(s) or individual titles. Identify your distribution channel type to confirm applicable discount rate.</div>
+    </div>
+    <div style="background:#fff;border-radius:12px;border:1px solid var(--border);padding:24px;text-align:center;box-shadow:0 2px 12px rgba(74,18,89,.06);">
+      <div style="font-size:36px;margin-bottom:12px;">📞</div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--purple);margin-bottom:8px;">Step 2 · Contact</div>
+      <div style="font-size:13px;color:var(--text-light);line-height:1.6;">Reach out to the SOTM Publications team via phone, email, or your regional distributor contact. First-time partners will complete a brief account registration.</div>
+    </div>
+    <div style="background:#fff;border-radius:12px;border:1px solid var(--border);padding:24px;text-align:center;box-shadow:0 2px 12px rgba(74,18,89,.06);">
+      <div style="font-size:36px;margin-bottom:12px;">🧾</div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--purple);margin-bottom:8px;">Step 3 · Invoice</div>
+      <div style="font-size:13px;color:var(--text-light);line-height:1.6;">Receive your proforma invoice with applicable discounts applied. Review, approve, and make payment according to your agreed payment terms.</div>
+    </div>
+    <div style="background:#fff;border-radius:12px;border:1px solid var(--border);padding:24px;text-align:center;box-shadow:0 2px 12px rgba(74,18,89,.06);">
+      <div style="font-size:36px;margin-bottom:12px;">📦</div>
+      <div style="font-family:'Playfair Display',serif;font-size:16px;color:var(--purple);margin-bottom:8px;">Step 4 · Receive</div>
+      <div style="font-size:13px;color:var(--text-light);line-height:1.6;">Books are dispatched promptly. Institutional and Ministry packages include free delivery. Display stands and marketing materials are included where applicable.</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════ CTA ═══════════ -->
+<div class="cta-section">
+  <h2>Ready to Partner with SOTM Publications?</h2>
+  <p>Join a growing network of churches, bookstores, schools, and ministries distributing the Word across Africa and beyond. Contact us today to open your account.</p>
+  <div class="cta-contacts">
+    <div class="cta-contact"><span>Website</span><strong>sotmpublications.org</strong></div>
+    <div class="cta-contact"><span>Email</span><strong><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="f8888d9a94919b998c9197968bb88b978c95d6978a9f">[email&#160;protected]</a></strong></div>
+    <div class="cta-contact"><span>Ministry</span><strong>Segun Obadje Teaching Ministries</strong></div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<div class="catalogue-footer">
+  <strong>SOTM Publications · Digital Product Catalogue 2025</strong>
+  © 2025 Segun Obadje Teaching Ministries. All rights reserved. All titles are protected by copyright.
+  Prices and av
